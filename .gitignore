@@ -1,0 +1,29 @@
+# Unity-generated (consumers' projects; not part of the package)
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+
+# IDE / solution files
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.user
+*.userprefs
+.vs/
+.vsconfig
+.idea/
+
+# OS
+.DS_Store
+.DS_Store?
+Thumbs.db
+
+# Package tarballs
+*.tgz

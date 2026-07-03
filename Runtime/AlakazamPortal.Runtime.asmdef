@@ -1,0 +1,14 @@
+{
+    "name": "AlakazamPortal.Runtime",
+    "rootNamespace": "AlakazamPortal",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
