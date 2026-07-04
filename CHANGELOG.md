@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.0] - 2026-07-03
+
+### Removed
+- **Layer-S (real-time stylization) removed.** Dropped the camera→WebSocket stylization controller (`AlakazamController`), its editor inspector, the image picker / file-drop inputs, the `ShowcaseUI` + demo scene, and the streaming-seconds usage tracking in `AlakazamAuth`. The SDK is now purely the `/v1` programmable-worlds + AI-characters API (`AlakazamClient`, `AlakazamCharacter`, `AlakazamAuth`). Removed the "Add to Current Scene" editor menu item; the setup wizard is now API-key + consent only.
+
 ## [0.1.1] - 2026-07-03
 
 ### Fixed
@@ -19,7 +24,7 @@
 - `AlakazamClient` — REST client for the `/v1` programmable-worlds API (create/get/list/fork/edit worlds, create/list characters, mint session tokens, character say/tts/image turns, usage).
 - `AlakazamCharacter` — drop-in AI-NPC component wrapping the Connect → Say → auto-TTS turn loop, with reply/error events and show-image support.
 - **AlakazamPortal → Add AI Character to Scene** editor menu item (adds the component wired to an AudioSource for voice).
-- README now documents both capability layers (real-time stylization + `/v1` worlds & AI characters) and the two-token rule.
+- README now documents both capability layers and the two-token rule.
 
 ### Changed
 - Rebrand: account/signup → `play.alakazam.gg`, docs → `docs.alakazam.gg`, support → `alakazam.gg/support`, terms → `alakazam.gg/terms`; git URL org → `alakazamworld`. Retired all `alakazam.ai` / `alakazam.io` links.
@@ -28,6 +33,6 @@
 
 ### Added
 - Initial release
-- AlakazamController for WebSocket streaming
-- ShowcaseUI with style presets
+- Real-time render streaming controller
+- Showcase UI with style presets
 - Editor menu integration

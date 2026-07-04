@@ -1,9 +1,8 @@
 # Alakazam Portal
 
-Unity SDK for Alakazam. One package, two capability layers:
-
-- **Real-time stylization** — turn any greybox scene into stylized game renders live, streamed over a WebSocket.
-- **Programmable Worlds & AI Characters** — the `/v1` REST API to create and manage worlds and talk-to characters, mint session tokens, and drive AI-NPC turns (say / TTS / image), plus a drop-in **Alakazam Character** component.
+Unity SDK for Alakazam — the `/v1` REST API for **Programmable Worlds & AI Characters**: create and manage
+worlds and talk-to characters, mint session tokens, and drive AI-NPC turns (say / TTS / image), plus a
+drop-in **Alakazam Character** component.
 
 ## Installation
 
@@ -16,41 +15,6 @@ https://github.com/alakazamworld/alakazam-unity.git
 
 - Unity 6000.0+
 - Active Alakazam key
-
----
-
-## Real-time Stylization
-
-Transform any greybox scene into stylized game renders in real-time.
-
-### Quick Start
-
-1. **AlakazamPortal → Add to Current Scene** from the menu
-2. Select `AlakazamController` in Hierarchy
-3. Enter your **Server URL**
-4. Press Play, then **Space** to start streaming
-
-### Recommended Demo Assets
-
-To explore and experiment with the Portal, we recommend (among others) these free low-poly asset packs from the Unity Asset Store:
-
-| Asset Pack | Description |
-|------------|-------------|
-| [SimplePoly City - Low Poly Assets](https://assetstore.unity.com/packages/3d/environments/simplepoly-city-low-poly-assets-58899) | Urban environments, buildings, vehicles |
-| [LowPoly Environment Pack](https://assetstore.unity.com/packages/3d/environments/lowpoly-environment-pack-99479) | Nature scenes, trees, rocks |
-| [Elementary Dungeon Pack Lite](https://assetstore.unity.com/packages/3d/environments/dungeons/lite-dungeon-pack-low-poly-3d-art-by-gridness-242692) | Dungeon interiors, props |
-
-Low-poly assets work great with Alakazam's AI stylization, as the clean geometry transforms beautifully into any art style.
-
-### Keyboard Shortcuts
-
-| Key | Action |
-|-----|--------|
-| Space | Start/Stop streaming |
-| 1-8 | Select style preset |
-| B | Split-screen comparison |
-| R | Capture screenshot |
-| Tab | Toggle UI |
 
 ---
 

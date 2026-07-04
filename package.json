@@ -1,18 +1,18 @@
 {
   "name": "com.alakazam.portal",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "Alakazam Portal",
-  "description": "Real-time AI stylization for greybox scenes, plus the /v1 programmable-worlds REST API and drop-in AI characters (NPCs).",
+  "description": "The /v1 programmable-worlds REST API and drop-in AI characters (NPCs) for Unity.",
   "unity": "6000.0",
   "documentationUrl": "https://docs.alakazam.gg",
   "changelogUrl": "https://docs.alakazam.gg/changelog",
   "licensesUrl": "https://alakazam.gg/license",
   "keywords": [
     "ai",
-    "stylization",
-    "real-time",
-    "rendering",
-    "greybox"
+    "worlds",
+    "characters",
+    "npc",
+    "api"
   ],
   "author": {
     "name": "Alakazam",

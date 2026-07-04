@@ -143,8 +143,8 @@ namespace AlakazamPortal.Editor
             EditorGUILayout.Space(10);
 
             EditorGUILayout.LabelField(
-                "Alakazam Portal lets you explore visual concepts on your greybox scenes in real-time. " +
-                "Transform your 3D scenes with AI-powered stylization.\n\n" +
+                "Alakazam Portal gives you the /v1 API for programmable worlds and drop-in AI characters. " +
+                "Create worlds, author talk-to characters, and drive AI-NPC turns straight from Unity.\n\n" +
                 "To get started, you'll need an API key from your Alakazam account.",
                 _descriptionStyle
             );
@@ -195,10 +195,6 @@ namespace AlakazamPortal.Editor
             if (!string.IsNullOrEmpty(_validationMessage))
             {
                 EditorGUILayout.Space(5);
-                var style = new GUIStyle(EditorStyles.helpBox)
-                {
-                    fontSize = 11
-                };
                 EditorGUILayout.HelpBox(_validationMessage, _validationSuccess ? MessageType.Info : MessageType.Error);
             }
 
@@ -305,8 +301,8 @@ namespace AlakazamPortal.Editor
             EditorGUILayout.BeginHorizontal();
             _consentTraining = EditorGUILayout.Toggle(_consentTraining, GUILayout.Width(20));
             EditorGUILayout.BeginVertical();
-            EditorGUILayout.LabelField("Allow model training with my stylized outputs", EditorStyles.boldLabel);
-            EditorGUILayout.LabelField("We may use your stylized outputs (not original assets) to improve AI models.", EditorStyles.miniLabel);
+            EditorGUILayout.LabelField("Allow model training with my generated content", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("We may use your generated content (not original assets) to improve AI models.", EditorStyles.miniLabel);
             EditorGUILayout.EndVertical();
             EditorGUILayout.EndHorizontal();
 
@@ -316,8 +312,8 @@ namespace AlakazamPortal.Editor
             EditorGUILayout.BeginHorizontal();
             _consentCloud = EditorGUILayout.Toggle(_consentCloud, GUILayout.Width(20));
             EditorGUILayout.BeginVertical();
-            EditorGUILayout.LabelField("Store captures online", EditorStyles.boldLabel);
-            EditorGUILayout.LabelField("Save your stylized captures to access from the web dashboard.", EditorStyles.miniLabel);
+            EditorGUILayout.LabelField("Store generated content online", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("Save your generated content to access from the web dashboard.", EditorStyles.miniLabel);
             EditorGUILayout.EndVertical();
             EditorGUILayout.EndHorizontal();
 
@@ -363,27 +359,11 @@ namespace AlakazamPortal.Editor
             EditorGUILayout.LabelField(
                 "You're all set! Alakazam Portal is ready to use.\n\n" +
                 "To get started:\n" +
-                "1. Add an AlakazamController component to your scene\n" +
-                "2. Configure your camera and output display\n" +
-                "3. Enter Play mode and start stylizing!",
+                "1. AlakazamPortal → Add AI Character to Scene, or use AlakazamClient in your own code\n" +
+                "2. Set the character's 'Character Id' and 'World Id' from a character you created via the API\n" +
+                "3. Enter Play mode and call Say(\"...\") to talk to your NPC!",
                 _descriptionStyle
             );
-
-            EditorGUILayout.Space(10);
-
-            // Usage info
-            var usage = AlakazamAuth.CurrentUsage;
-            if (usage.SecondsLimit > 0)
-            {
-                EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-                EditorGUILayout.LabelField("Usage This Month:", EditorStyles.boldLabel);
-                EditorGUILayout.LabelField($"{usage.FormattedUsed} / {usage.FormattedLimit} ({usage.FormattedRemaining} remaining)");
-
-                // Progress bar
-                var rect = EditorGUILayout.GetControlRect(false, 20);
-                EditorGUI.ProgressBar(rect, usage.UsagePercent / 100f, $"{usage.UsagePercent:F0}%");
-                EditorGUILayout.EndVertical();
-            }
 
             EditorGUILayout.Space(20);
 

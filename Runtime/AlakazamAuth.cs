@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 namespace AlakazamPortal
@@ -13,26 +12,6 @@ namespace AlakazamPortal
         private const string ConsentTrainingPref = "AlakazamPortal_ConsentTraining";
         private const string ConsentCloudPref = "AlakazamPortal_ConsentCloud";
         private const string SetupCompletePref = "AlakazamPortal_SetupComplete";
-
-        /// <summary>
-        /// Current usage information from server.
-        /// </summary>
-        public static UsageInfo CurrentUsage { get; private set; } = new UsageInfo();
-
-        /// <summary>
-        /// Event fired when usage reaches 80% or more.
-        /// </summary>
-        public static event Action<UsageInfo> OnUsageWarning;
-
-        /// <summary>
-        /// Event fired when usage reaches 100%.
-        /// </summary>
-        public static event Action<UsageInfo> OnUsageLimitReached;
-
-        /// <summary>
-        /// Event fired when auth fails.
-        /// </summary>
-        public static event Action<string> OnAuthFailed;
 
         #region API Key
 
@@ -114,52 +93,6 @@ namespace AlakazamPortal
 
         #endregion
 
-        #region Usage Tracking
-
-        /// <summary>
-        /// Update usage info from server response.
-        /// </summary>
-        public static void UpdateUsage(int secondsUsed, int secondsLimit, int secondsRemaining)
-        {
-            CurrentUsage = new UsageInfo
-            {
-                SecondsUsed = secondsUsed,
-                SecondsLimit = secondsLimit,
-                SecondsRemaining = secondsRemaining
-            };
-
-            Debug.Log($"[AlakazamAuth] Usage updated: {CurrentUsage.SecondsUsed}/{CurrentUsage.SecondsLimit}s ({CurrentUsage.UsagePercent:F0}%)");
-
-            if (CurrentUsage.IsOverLimit)
-            {
-                OnUsageLimitReached?.Invoke(CurrentUsage);
-            }
-            else if (CurrentUsage.ShouldWarn)
-            {
-                OnUsageWarning?.Invoke(CurrentUsage);
-            }
-        }
-
-        /// <summary>
-        /// Handle server warning message.
-        /// </summary>
-        public static void HandleWarning(string warning)
-        {
-            Debug.LogWarning($"[AlakazamAuth] Server warning: {warning}");
-            OnUsageWarning?.Invoke(CurrentUsage);
-        }
-
-        /// <summary>
-        /// Handle auth failure.
-        /// </summary>
-        public static void HandleAuthFailed(string message)
-        {
-            Debug.LogError($"[AlakazamAuth] Authentication failed: {message}");
-            OnAuthFailed?.Invoke(message);
-        }
-
-        #endregion
-
         #region Helpers
 
         /// <summary>
@@ -178,37 +111,6 @@ namespace AlakazamPortal
             Application.OpenURL("https://play.alakazam.gg/signup");
         }
 
-        /// <summary>
-        /// Format seconds as human-readable time.
-        /// </summary>
-        public static string FormatTime(int seconds)
-        {
-            if (seconds < 60)
-                return $"{seconds}s";
-            if (seconds < 3600)
-                return $"{seconds / 60}m {seconds % 60}s";
-            return $"{seconds / 3600}h {(seconds % 3600) / 60}m";
-        }
-
         #endregion
-    }
-
-    /// <summary>
-    /// Usage information from server.
-    /// </summary>
-    [Serializable]
-    public class UsageInfo
-    {
-        public int SecondsUsed;
-        public int SecondsLimit;
-        public int SecondsRemaining;
-
-        public float UsagePercent => SecondsLimit > 0 ? (SecondsUsed / (float)SecondsLimit) * 100f : 100f;
-        public bool ShouldWarn => UsagePercent >= 80f;
-        public bool IsOverLimit => SecondsUsed >= SecondsLimit;
-
-        public string FormattedUsed => AlakazamAuth.FormatTime(SecondsUsed);
-        public string FormattedLimit => AlakazamAuth.FormatTime(SecondsLimit);
-        public string FormattedRemaining => AlakazamAuth.FormatTime(SecondsRemaining);
     }
 }
