@@ -8,7 +8,7 @@ drop-in **Alakazam Character** component.
 
 Add via Package Manager → Add package from git URL:
 ```
-https://github.com/alakazamworld/alakazam-unity.git
+https://github.com/Alakazam-studios/alakazam-unity.git
 ```
 
 ## Requirements
